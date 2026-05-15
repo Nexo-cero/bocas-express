@@ -1,0 +1,196 @@
+﻿
+    <!-- ═══════════════════════════════════════
+         PUBLICACIONES — 3 SECCIONES
+         ═══════════════════════════════════════ -->
+    <section id="publicaciones" class="section section-alt container">
+        <!-- 1. Solicitudes de trabajo -->
+        <div class="feed-subsection">
+            <div class="feed-header">
+                <span class="feed-badge badge-blue"></span>
+                <h2>Solicitudes de trabajo</h2>
+            </div>
+            <div class="feed-preview-grid" id="clientRequestsGrid">
+                <p class="message">Cargando solicitudes...</p>
+            </div>
+            <div class="feed-footer">
+                <a href="requests.html" class="btn btn-see-more">Ver todas las solicitudes →</a>
+            </div>
+        </div>
+
+        <!-- 2. Trabajadores disponibles -->
+        <div class="feed-subsection">
+            <div class="feed-header">
+                <span class="feed-badge badge-green"></span>
+                <h2>Trabajadores disponibles</h2>
+            </div>
+            <div class="feed-preview-grid" id="availableWorkersGrid">
+                <p class="message">Cargando trabajadores...</p>
+            </div>
+            <div class="feed-footer">
+                <a href="workers.html?status=available" class="btn btn-see-more">Ver todos los trabajadores →</a>
+            </div>
+        </div>
+
+        <!-- 3. Solicitudes de empresas -->
+        <div class="feed-subsection">
+            <div class="feed-header">
+                <span class="feed-badge badge-purple"></span>
+                <h2>Solicitudes de empresas</h2>
+            </div>
+            <div class="feed-preview-grid" id="companyRequestsGrid">
+                <p class="message">Cargando ofertas...</p>
+            </div>
+            <div class="feed-footer">
+                <a href="company-jobs.html" class="btn btn-see-more">Ver ofertas de empresas →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         CONTACTO
+         ═══════════════════════════════════════ -->
+    <section id="contacto" class="section section-alt">
+        <div class="container contact-grid">
+            <div>
+                <span class="eyebrow">Contacto</span>
+                <h2>¿Tienes alguna consulta?</h2>
+                <p>Escríbenos y con gusto te ayudamos.</p>
+            </div>
+            <div class="contact-card">
+                <p>Correo</p>
+                <a href="mailto:info@boscasexpress.com">info@boscasexpress.com</a>
+                <p>Teléfono</p>
+                <a href="tel:+50760000001">+507 6000-0001</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2026 BoscasExpress · Bocas del Toro, Panamá</p>
+    </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: VERIFICACIÓN DE CORREO
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="verifyModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <button class="modal-close" id="btnCloseVerify" aria-label="Cerrar"></button>
+
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">Verifica tu correo</h2>
+        <p class="modal-desc">
+            Enviamos un código de 6 dígitos a<br>
+            <strong id="verifyEmailLabel"></strong>
+        </p>
+
+        <div class="code-inputs">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+        </div>
+
+        <p id="verifyError" class="message" style="text-align:center;min-height:1.2em;"></p>
+
+        <button class="btn btn-primary modal-btn" id="btnVerify">Confirmar</button>
+
+        <p class="modal-footer-text">
+            ¿No recibiste el código?
+            <button class="link-btn" id="btnResend">Reenviar</button>
+        </p>
+        <p class="modal-footer-text" style="color:#94a3b8;font-size:0.8rem;">
+            Válido por 15 minutos · Revisa también la carpeta de spam
+        </p>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: SELECCIÓN DE ROL
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="roleModal" role="dialog" aria-modal="true">
+    <div class="modal-box modal-box-wide">
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">¿Cómo usarás BoscasExpress?</h2>
+        <p class="modal-desc">Elige tu rol — siempre podrás cambiarlo desde tu perfil.</p>
+
+        <div class="role-cards">
+
+            <div class="role-card" data-role="worker" tabindex="0">
+                <span class="role-icon"></span>
+                <h3>Soy trabajador</h3>
+                <p>Recién graduado o profesional buscando empleo o clientes.</p>
+                <ul>
+                    <li>Crea tu CV y perfil profesional</li>
+                    <li>Recibe solicitudes de trabajo</li>
+                    <li>Controla tu disponibilidad</li>
+                </ul>
+            </div>
+
+            <div class="role-card" data-role="client" tabindex="0">
+                <span class="role-icon"></span>
+                <h3>Necesito un trabajador</h3>
+                <p>Persona que busca contratar un servicio o profesional.</p>
+                <ul>
+                    <li>Publica lo que necesitas</li>
+                    <li>Contacta trabajadores verificados</li>
+                    <li>Deja reseñas y calificaciones</li>
+                </ul>
+            </div>
+
+            <div class="role-card" data-role="company" tabindex="0">
+                <span class="role-icon"></span>
+                <h3>Soy una empresa</h3>
+                <p>Empresa que busca contratar personal o servicios.</p>
+                <ul>
+                    <li>Publica vacantes y servicios</li>
+                    <li>Encuentra talento local</li>
+                    <li>Gestiona múltiples solicitudes</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <p id="roleError" class="message" style="text-align:center;min-height:1.2em;"></p>
+        <button class="btn btn-primary modal-btn" id="btnConfirmRole" disabled>Confirmar rol</button>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: CONFIRMAR ELIMINAR CUENTA
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="deleteModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">¿Eliminar tu cuenta?</h2>
+        <p class="modal-desc">Esta acción es <strong>permanente</strong>. Se borrarán tu perfil, publicaciones y datos. No se puede deshacer.</p>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+            <button class="btn btn-secondary modal-btn" id="btnCancelDelete">Cancelar</button>
+            <button class="btn btn-danger modal-btn" id="btnConfirmDelete">Sí, eliminar</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+     ═══════════════════════════════════════ -->
+<script src="js/loader.js"></script>
+<script src="js/nav.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/listings.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

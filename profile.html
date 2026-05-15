@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil — BoscasExpress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="css/verification.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-grid">
+        <a href="index.html" class="brand-link">
+            <p class="brand">BoscasExpress</p>
+            <p class="subtitle">Empleo en Bocas del Toro</p>
+        </a>
+        <nav>
+            <a href="app.html#info">Información</a>
+            <a href="app.html#publicaciones">Ofertas</a>
+            <a href="app.html#contacto">Contacto</a>
+        </nav>
+        <div id="navAuthArea">
+            <a class="btn-nav-login" href="app.html#login">Iniciar sesión</a>
+        </div>
+    </div>
+</header>
+
+<main class="profile-main">
+    <div class="container">
+
+        <!-- Encabezado de perfil -->
+        <div class="profile-header">
+            <div class="profile-avatar-wrap" id="avatarWrap">
+                <div class="profile-avatar" id="profileAvatar">?</div>
+                <div class="profile-avatar-status" id="profileAvatarStatus"></div>
+                <div class="avatar-edit-overlay" onclick="document.getElementById('avatarInput').click()">
+                    <span></span>
+                </div>
+            </div>
+            <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="profile-header-info">
+                <p class="profile-eyebrow" id="profileRoleLabel">Cargando...</p>
+                <h1 class="profile-name" id="profileName">—</h1>
+                <p class="profile-email" id="profileEmail">—</p>
+                <div id="profileVerifBadge" style="margin-top:0.25rem;"></div>
+            </div>
+            <!-- Control de estado solo para trabajadores -->
+            <div class="profile-status-controls hidden" id="statusControls">
+                <p class="status-label">Mi disponibilidad</p>
+                <div class="status-pills">
+                    <button class="status-pill" data-status="available"   onclick="changeStatus('available')">
+                        <span class="sdot" style="background:#10b981;"></span> Disponible
+                    </button>
+                    <button class="status-pill" data-status="busy"        onclick="changeStatus('busy')">
+                        <span class="sdot" style="background:#f59e0b;"></span> Ocupado
+                    </button>
+                    <button class="status-pill" data-status="unavailable" onclick="changeStatus('unavailable')">
+                        <span class="sdot" style="background:#ef4444;"></span> No disponible
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="profile-tabs">
+            <button class="tab-btn active" data-tab="form">
+                <span></span> Mi perfil
+            </button>
+            <button class="tab-btn" data-tab="activity">
+                <span></span> <span id="tabActivityLabel">Actividad</span>
+            </button>
+        </div>
+
+        <!-- TAB: Formulario -->
+        <div class="tab-content active" id="tab-form">
+
+            <!-- Estado: sin sesión -->
+            <div class="empty-state hidden" id="stateNoLogin">
+                <span class="empty-icon"></span>
+                <h2>Necesitas iniciar sesión</h2>
+                <p>Para ver y editar tu perfil debes tener una cuenta activa.</p>
+                <a href="app.html#login" class="btn btn-primary">Ir al login</a>
+            </div>
+
+            <!-- Estado: sin rol -->
+            <div class="empty-state hidden" id="stateNoRole">
+                <span class="empty-icon"></span>
+                <h2>Primero elige tu rol</h2>
+                <p>Debes seleccionar cómo usarás BoscasExpress antes de completar tu perfil.</p>
+                <a href="app.html#login" class="btn btn-primary">Elegir rol</a>
+            </div>
+
+            <!-- FORMULARIO TRABAJADOR -->
+            <div class="profile-form-wrap hidden" id="formWorker">
+                <div class="form-section-title">
+                    <span class="form-section-icon"></span>
+                    <div>
+                        <h2>Perfil profesional</h2>
+                        <p>Esta información será visible para quienes busquen trabajadores.</p>
+                    </div>
+                </div>
+                <form id="workerForm" class="profile-form">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="label" for="wFullName">Nombre completo <span class="req">*</span></label>
+                            <input id="wFullName" name="full_name" type="text" placeholder="Juan Pérez García" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="wCedula">Cédula <span class="label-hint">(opcional)</span></label>
+                            <input id="wCedula" name="cedula" type="text" placeholder="8-000-0000">
+                        </div>
+                    </div>
+                    <div class="form-divider"><span>Formación académica</span></div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="label" for="wUniversity">Universidad / Instituto <span class="req">*</span></label>
+                            <input id="wUniversity" name="university" type="text" placeholder="Universidad de Panamá" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="wDegree">Carrera / Título <span class="req">*</span></label>
+                            <input id="wDegree" name="degree" type="text" placeholder="Ingeniería Civil" required>
+                        </div>
+                    </div>
+                    <div class="form-divider"><span>Trabajo y ubicación</span></div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="label" for="wWorkType">Tipo de trabajo que ofreces <span class="req">*</span></label>
+                            <select id="wWorkType" name="work_type" required>
+                                <option value="">Selecciona una categoría</option>
+                                <optgroup label="Servicios del hogar">
+                                    <option>Plomero</option><option>Electricista</option>
+                                    <option>Carpintero</option><option>Pintor</option>
+                                    <option>Albañil</option><option>Jardinero</option>
+                                </optgroup>
+                                <optgroup label="Profesionales">
+                                    <option>Contador</option><option>Abogado</option>
+                                    <option>Médico</option><option>Enfermero/a</option>
+                                    <option>Maestro/a</option><option>Ingeniero/a</option>
+                                </optgroup>
+                                <optgroup label="Tecnología">
+                                    <option>Desarrollador Web</option>
+                                    <option>Diseñador Gráfico</option>
+                                    <option>Técnico en Computadoras</option>
+                                </optgroup>
+                                <optgroup label="Turismo y Servicios">
+                                    <option>Guía Turístico</option><option>Recepcionista</option>
+                                    <option>Chef / Cocinero</option><option>Mesero/a</option>
+                                    <option>Seguridad</option>
+                                </optgroup>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="wLocation">Zona en Bocas del Toro <span class="req">*</span></label>
+                            <select id="wLocation" name="location" required>
+                                <option value="">Selecciona tu zona</option>
+                                <option>Isla Colón</option><option>Almirante</option>
+                                <option>Changuinola</option><option>Bocas del Toro (ciudad)</option>
+                                <option>Chiriquí Grande</option><option>Bastimentos</option>
+                                <option>Carenero</option><option>Solarte</option>
+                                <option>Toda la provincia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="wBio">Descripción profesional</label>
+                        <textarea id="wBio" name="bio" rows="3"
+                            placeholder="Cuéntales a los clientes sobre tu experiencia y habilidades..."></textarea>
+                    </div>
+                    <div class="form-divider"><span>Redes sociales para contacto</span></div>
+                    <div class="social-note"><span>ℹ️</span> Al menos una red social es obligatoria.</div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="label" for="wFacebook"><span class="social-icon fb">f</span> Facebook</label>
+                            <input id="wFacebook" name="facebook" type="url" placeholder="https://facebook.com/tuperfil">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="wInstagram"><span class="social-icon ig">◎</span> Instagram</label>
+                            <input id="wInstagram" name="instagram" type="url" placeholder="https://instagram.com/tuperfil">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="wWhatsapp"><span class="social-icon wa"></span> WhatsApp <span class="label-hint">(opcional)</span></label>
+                            <input id="wWhatsapp" name="whatsapp" type="tel" placeholder="+507 6000-0000">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <p id="workerFormMsg" class="message"></p>
+                        <button type="submit" class="btn btn-primary btn-save">Guardar perfil</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- FORMULARIO SOLICITANTE -->
+            <div class="profile-form-wrap hidden" id="formClient">
+                <div class="form-section-title">
+                    <span class="form-section-icon"></span>
+                    <div>
+                        <h2>Perfil de solicitante</h2>
+                        <p>Cuéntanos qué necesitas para conectarte con el trabajador ideal.</p>
+                    </div>
+                </div>
+                <form id="clientForm" class="profile-form">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="label" for="cFullName">Nombre completo <span class="req">*</span></label>
+                            <input id="cFullName" name="full_name" type="text" placeholder="María López" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="cLocation">Zona en Bocas del Toro <span class="req">*</span></label>
+                            <select id="cLocation" name="location" required>
+                                <option value="">Selecciona tu zona</option>
+                                <option>Isla Colón</option><option>Almirante</option>
+                                <option>Changuinola</option><option>Bocas del Toro (ciudad)</option>
+                                <option>Chiriquí Grande</option><option>Bastimentos</option>
+                                <option>Carenero</option><option>Solarte</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="need-work-question">
+                        <p class="nw-title">¿Necesitas que realicen algún trabajo ahora mismo?</p>
+                        <div class="nw-options">
+                            <label class="nw-option">
+                                <input type="radio" name="needWork" value="yes" onchange="toggleWorkNeeded(true)">
+                                <span class="nw-btn">Sí, necesito ayuda</span>
+                            </label>
+                            <label class="nw-option">
+                                <input type="radio" name="needWork" value="no" onchange="toggleWorkNeeded(false)">
+                                <span class="nw-btn">No por ahora</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group hidden" id="workNeededGroup">
+                        <label class="label" for="cWorkNeeded">¿Qué tipo de trabajo necesitas? <span class="req">*</span></label>
+                        <select id="cWorkNeeded" name="work_needed">
+                            <option value="">Selecciona el servicio</option>
+                            <option>Plomería</option><option>Electricidad</option>
+                            <option>Carpintería</option><option>Pintura</option>
+                            <option>Albañilería</option><option>Jardinería</option>
+                            <option>Contabilidad</option><option>Enseñanza / Tutoría</option>
+                            <option>Tecnología / Computadoras</option>
+                            <option>Turismo</option><option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-divider"><span>Redes sociales para contacto</span></div>
+                    <div class="social-note"><span></span> Al menos una red social es obligatoria.</div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="label" for="cFacebook"><span class="social-icon fb">f</span> Facebook</label>
+                            <input id="cFacebook" name="facebook" type="url" placeholder="https://facebook.com/tuperfil">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="cInstagram"><span class="social-icon ig">◎</span> Instagram</label>
+                            <input id="cInstagram" name="instagram" type="url" placeholder="https://instagram.com/tuperfil">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="cWhatsapp"><span class="social-icon wa"></span> WhatsApp <span class="label-hint">(opcional)</span></label>
+                            <input id="cWhatsapp" name="whatsapp" type="tel" placeholder="+507 6000-0000">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <p id="clientFormMsg" class="message"></p>
+                        <button type="submit" class="btn btn-primary btn-save">Guardar perfil</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- FORMULARIO EMPRESA -->
+            <div class="profile-form-wrap hidden" id="formCompany">
+                <div class="form-section-title">
+                    <span class="form-section-icon"></span>
+                    <div>
+                        <h2>Perfil de empresa</h2>
+                        <p>Publica vacantes y encuentra el talento que tu empresa necesita.</p>
+                    </div>
+                </div>
+                <form id="companyForm" class="profile-form">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="label" for="coName">Nombre de la empresa <span class="req">*</span></label>
+                            <input id="coName" name="company_name" type="text" placeholder="Mi Empresa S.A." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="coLocation">Ubicación <span class="req">*</span></label>
+                            <select id="coLocation" name="location" required>
+                                <option value="">Selecciona la zona</option>
+                                <option>Isla Colón</option><option>Almirante</option>
+                                <option>Changuinola</option><option>Bocas del Toro (ciudad)</option>
+                                <option>Chiriquí Grande</option><option>Bastimentos</option>
+                                <option>Toda la provincia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="coService">¿Qué perfil estás buscando?</label>
+                        <select id="coService" name="service_needed">
+                            <option value="">Selecciona (opcional)</option>
+                            <option>Personal administrativo</option>
+                            <option>Atención al cliente / Recepcionista</option>
+                            <option>Contador / Finanzas</option>
+                            <option>Técnico en mantenimiento</option>
+                            <option>Guía turístico</option>
+                            <option>Chef / Cocina</option>
+                            <option>Seguridad</option>
+                            <option>Transporte / Logística</option>
+                            <option>Tecnología / Sistemas</option>
+                            <option>Docente / Capacitador</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-divider"><span>Redes sociales para contacto</span></div>
+                    <div class="social-note"><span></span> Al menos una red social es obligatoria.</div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="label" for="coFacebook"><span class="social-icon fb">f</span> Facebook</label>
+                            <input id="coFacebook" name="facebook" type="url" placeholder="https://facebook.com/tuempresa">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="coInstagram"><span class="social-icon ig">◎</span> Instagram</label>
+                            <input id="coInstagram" name="instagram" type="url" placeholder="https://instagram.com/tuempresa">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="coWhatsapp"><span class="social-icon wa"></span> WhatsApp <span class="label-hint">(opcional)</span></label>
+                            <input id="coWhatsapp" name="whatsapp" type="tel" placeholder="+507 6000-0000">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <p id="companyFormMsg" class="message"></p>
+                        <button type="submit" class="btn btn-primary btn-save">Guardar perfil</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- VERIFICACION DE IDENTIDAD (NUEVO SISTEMA POR NIVELES) -->
+            <div class="verification-section" style="margin-top:2.5rem;">
+                <div class="form-section-title">
+                    <span class="form-section-icon"></span>
+                    <div>
+                        <h2>🛡️ Verificación de Identidad por Niveles</h2>
+                        <p>Completa cada nivel para aumentar tu confianza y prioridad en la plataforma. Tu selfie será tu foto de perfil.</p>
+                    </div>
+                </div>
+                <div id="verificationPanel"></div>
+            </div>
+
+        </div><!-- /tab-form -->
+
+        <!-- TAB: Actividad -->
+        <div class="tab-content" id="tab-activity">
+            <div class="activity-header">
+                <h2 id="activityTitle">Mis solicitudes</h2>
+                <button class="btn btn-primary btn-sm hidden" id="btnNewRequest"
+                        onclick="openNewRequestModal()">+ Nueva solicitud</button>
+            </div>
+            <div class="activity-grid" id="activityGrid">
+                <div class="empty-state">
+                    <span class="empty-icon"></span>
+                    <h2>Sin actividad aún</h2>
+                    <p>Aquí aparecerán tus solicitudes o publicaciones.</p>
+                </div>
+            </div>
+
+            <!-- Trabajos completados → dejar reseña (clientes/empresas) -->
+            <div id="completedJobsSection" class="hidden" style="margin-top:2.5rem;">
+                <div class="reviews-section-header">
+                    <h2>Trabajos completados</h2>
+                    <p>Deja tu reseña a los trabajadores que contrataste.</p>
+                </div>
+                <div class="completed-jobs-grid" id="completedJobsGrid">
+                    <p class="message">Cargando...</p>
+                </div>
+            </div>
+
+            <!-- Reseñas recibidas (trabajadores) -->
+            <div id="myReviewsSection" class="hidden" style="margin-top:2.5rem;">
+                <div class="reviews-section-header">
+                    <h2>Mis reseñas</h2>
+                    <p>Lo que los clientes dicen sobre tu trabajo.</p>
+                </div>
+                <div id="myReviewsList"></div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2026 BoscasExpress · Bocas del Toro, Panamá</p>
+    </div>
+</footer>
+
+<!-- Modal: Nueva solicitud -->
+<div class="modal-overlay hidden" id="requestModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeNewRequestModal()">×</button>
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">Nueva solicitud</h2>
+        <p class="modal-desc">Publica lo que necesitas y los trabajadores te contactarán.</p>
+        <form id="requestForm" class="profile-form" style="text-align:left;">
+            <div class="form-group">
+                <label class="label" for="rTitle">Título <span class="req">*</span></label>
+                <input id="rTitle" name="title" type="text" placeholder="Ej: Necesito un plomero urgente" required>
+            </div>
+            <div class="form-group">
+                <label class="label" for="rWorkType">Tipo de trabajo <span class="req">*</span></label>
+                <select id="rWorkType" name="work_type" required>
+                    <option value="">Selecciona</option>
+                    <option>Plomero</option><option>Electricista</option>
+                    <option>Carpintero</option><option>Pintor</option>
+                    <option>Contador</option><option>Maestro/a</option>
+                    <option>Desarrollador Web</option><option>Guía Turístico</option>
+                    <option>Chef / Cocinero</option><option>Otro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="label" for="rLocation">Zona <span class="req">*</span></label>
+                <select id="rLocation" name="location" required>
+                    <option value="">Selecciona</option>
+                    <option>Isla Colón</option><option>Almirante</option>
+                    <option>Changuinola</option><option>Bocas del Toro (ciudad)</option>
+                    <option>Chiriquí Grande</option><option>Bastimentos</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="label" for="rDescription">Descripción <span class="req">*</span></label>
+                <textarea id="rDescription" name="description" rows="3"
+                    placeholder="Describe con detalle qué necesitas..." required></textarea>
+            </div>
+            <p id="requestFormMsg" class="message"></p>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Publicar solicitud</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: Eliminar cuenta -->
+<div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal-box">
+        <div class="modal-icon">⚠️</div>
+        <h2 class="modal-title">¿Eliminar tu cuenta?</h2>
+        <p class="modal-desc">Esta acción es <strong>permanente</strong>. No se puede deshacer.</p>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+            <button class="btn btn-secondary modal-btn"
+                onclick="document.getElementById('deleteModal').classList.add('hidden')">Cancelar</button>
+            <button class="btn btn-danger modal-btn" id="btnConfirmDelete">Sí, eliminar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Dejar reseña -->
+<div class="modal-overlay hidden" id="reviewModal">
+    <div class="modal-box">
+        <button class="modal-close" id="btnCloseReview">✕</button>
+        <div class="modal-icon">⭐</div>
+        <h2 class="modal-title">Calificar trabajador</h2>
+        <p class="modal-desc">
+            Deja tu reseña para <strong id="reviewWorkerName"></strong>
+        </p>
+
+        <form id="reviewForm">
+            <!-- Estrellas interactivas -->
+            <div class="review-stars-wrap">
+                <div class="review-stars">
+                    <span class="review-star" data-value="1">★</span>
+                    <span class="review-star" data-value="2">★</span>
+                    <span class="review-star" data-value="3">★</span>
+                    <span class="review-star" data-value="4">★</span>
+                    <span class="review-star" data-value="5">★</span>
+                </div>
+                <p class="review-rating-label" id="reviewRatingLabel">
+                    Selecciona una calificación
+                </p>
+            </div>
+
+            <div class="form-group" style="text-align:left;">
+                <label class="label" for="reviewComment">
+                    Comentario <span class="label-hint">(opcional)</span>
+                </label>
+                <textarea id="reviewComment" name="comment" rows="3"
+                    placeholder="Cuéntanos cómo fue tu experiencia con este trabajador..."></textarea>
+            </div>
+
+            <p id="reviewFormMsg" class="message" style="text-align:center;"></p>
+            <button type="submit" class="btn btn-primary modal-btn" id="btnSubmitReview" disabled>
+                Publicar reseña
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: Cambiar rol -->
+<div class="modal-overlay hidden" id="roleModal">
+    <div class="modal-box modal-box-wide">
+        <button class="modal-close" onclick="closeRoleModal()">✕</button>
+        <div class="modal-icon">👋</div>
+        <h2 class="modal-title">¿Cómo usarás BoscasExpress?</h2>
+        <p class="modal-desc">Elige tu rol — siempre podrás cambiarlo desde tu perfil.</p>
+
+        <div class="role-cards">
+            <div class="role-card" data-role="worker" tabindex="0">
+                <span class="role-icon">🎓</span>
+                <h3>Soy trabajador</h3>
+                <p>Recién graduado o profesional buscando empleo o clientes.</p>
+            </div>
+            <div class="role-card" data-role="client" tabindex="0">
+                <span class="role-icon">🔧</span>
+                <h3>Necesito un trabajador</h3>
+                <p>Persona que busca contratar un servicio o profesional.</p>
+            </div>
+            <div class="role-card" data-role="company" tabindex="0">
+                <span class="role-icon">🏢</span>
+                <h3>Soy una empresa</h3>
+                <p>Empresa que busca contratar personal o servicios.</p>
+            </div>
+        </div>
+
+        <p id="roleError" class="message" style="text-align:center;min-height:1.2em;"></p>
+        <button class="btn btn-primary modal-btn" id="btnConfirmRole" disabled>Confirmar rol</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="js/loader.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/constants.js" defer></script>
+<script src="/socket.io/socket.io.js" defer></script>
+<script src="js/auth.js" defer></script>
+<script src="js/notifications.js" defer></script>
+<script src="js/reviews.js" defer></script>
+<script src="js/face-scan.js" defer></script>
+<script src="js/qr-scan.js" defer></script>
+<script src="js/ocr-scan.js" defer></script>
+<script src="js/verification-ui.js" defer></script>
+<script src="js/profile.js" defer></script>
+</body>
+</html>

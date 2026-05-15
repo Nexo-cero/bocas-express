@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes de Trabajo — BoscasExpress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="requests.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-grid">
+        <a href="index.html" class="brand-link">
+            <p class="brand">BoscasExpress</p>
+            <p class="subtitle">Empleo en Bocas del Toro</p>
+        </a>
+        <nav>
+            <a href="app.html">Inicio</a>
+            <a href="workers.html">Directorio</a>
+            <a href="requests.html" style="color:#38bdf8;">Solicitudes</a>
+            <a href="app.html#contacto">Contacto</a>
+        </nav>
+        <div id="navAuthArea">
+            <a class="btn-nav-login" href="app.html#login">Iniciar sesión</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="dir-hero requests-hero">
+        <div class="container">
+            <div class="dir-hero-content">
+                <div class="dir-eyebrow">Solicitudes de Trabajo · Bocas del Toro</div>
+                <h1 class="dir-hero-title">
+                    Encuentra<br>
+                    <em>trabajo</em><br>
+                    disponible
+                </h1>
+                <p class="dir-hero-sub">Personas que necesitan servicios en toda la provincia de Bocas del Toro.</p>
+            </div>
+            <div class="search-bar-wrap">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input id="searchInput" type="text"
+                        placeholder="Busca por título, tipo de trabajo..."
+                        autocomplete="off">
+                    <button class="btn-search-clear hidden" id="btnClearSearch">✕</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cuerpo: filtros + grid -->
+    <section class="dir-body container">
+        <!-- Filtros -->
+        <aside class="filters-panel" id="filtersPanel">
+            <div class="filters-header">
+                <h2>Filtros</h2>
+                <button class="btn-clear-filters" onclick="clearFilters()">Limpiar todo</button>
+            </div>
+            <div class="filter-group">
+                <p class="filter-label">Tipo de trabajo</p>
+                <div class="filter-chips" id="chipWorkType">
+                    <button class="chip active" data-value="">Todos</button>
+                    <button class="chip" data-value="Plomero">Plomero</button>
+                    <button class="chip" data-value="Electricista">Electricista</button>
+                    <button class="chip" data-value="Carpintero">Carpintero</button>
+                    <button class="chip" data-value="Pintor">Pintor</button>
+                    <button class="chip" data-value="Albañil">Albañil</button>
+                    <button class="chip" data-value="Jardinero">Jardinero</button>
+                    <button class="chip" data-value="Contador">Contador</button>
+                    <button class="chip" data-value="Maestro/a">Maestro/a</button>
+                    <button class="chip" data-value="Ingeniero/a">Ingeniero/a</button>
+                    <button class="chip" data-value="Desarrollador Web">Dev Web</button>
+                    <button class="chip" data-value="Diseñador Gráfico">Diseño</button>
+                    <button class="chip" data-value="Guía Turístico">Turismo</button>
+                    <button class="chip" data-value="Chef / Cocinero">Chef</button>
+                    <button class="chip" data-value="Recepcionista">Recepción</button>
+                    <button class="chip" data-value="Seguridad">Seguridad</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <p class="filter-label">Zona</p>
+                <div class="filter-chips" id="chipLocation">
+                    <button class="chip active" data-value="">Todas</button>
+                    <button class="chip" data-value="Isla Colón">Isla Colón</button>
+                    <button class="chip" data-value="Almirante">Almirante</button>
+                    <button class="chip" data-value="Changuinola">Changuinola</button>
+                    <button class="chip" data-value="Bocas del Toro (ciudad)">Bocas ciudad</button>
+                    <button class="chip" data-value="Chiriquí Grande">Chiriquí Grande</button>
+                    <button class="chip" data-value="Bastimentos">Bastimentos</button>
+                    <button class="chip" data-value="Carenero">Carenero</button>
+                    <button class="chip" data-value="Solarte">Solarte</button>
+                    <button class="chip" data-value="Toda la provincia">Toda la prov.</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sección de resultados -->
+        <div class="workers-section">
+            <div class="workers-topbar">
+                <p class="results-count" id="resultsCount">Cargando solicitudes...</p>
+            </div>
+
+            <!-- Skeletons de carga -->
+            <div id="stateLoading" class="skeleton-grid">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <!-- Sin resultados -->
+            <div class="dir-empty hidden" id="stateEmpty">
+                <span>📋</span>
+                <h3>Sin solicitudes</h3>
+                <p>No hay solicitudes disponibles con esos filtros.</p>
+                <button class="btn btn-secondary" onclick="clearFilters()">Ver todas</button>
+            </div>
+
+            <!-- Grid de tarjetas -->
+            <div class="requests-grid hidden" id="requestsGrid"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2026 BoscasExpress · Bocas del Toro, Panamá</p>
+    </div>
+</footer>
+
+<!-- Modales necesarios para auth.js -->
+<div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal-box">
+        <div class="modal-icon">⚠️</div>
+        <h2 class="modal-title">¿Eliminar tu cuenta?</h2>
+        <p class="modal-desc">Esta acción es <strong>permanente</strong>. No se puede deshacer.</p>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+            <button class="btn btn-secondary modal-btn"
+                onclick="document.getElementById('deleteModal').classList.add('hidden')">Cancelar</button>
+            <button class="btn btn-danger modal-btn" id="btnConfirmDelete">Sí, eliminar</button>
+        </div>
+    </div>
+</div>
+<div class="modal-overlay hidden" id="verifyModal" data-email="">
+    <div class="modal-box">
+        <button class="modal-close" id="btnCloseVerify">✕</button>
+        <div class="modal-icon">✉️</div>
+        <h2 class="modal-title">Verifica tu correo</h2>
+        <p class="modal-desc">Código enviado a <strong id="verifyEmailLabel"></strong></p>
+        <div class="code-inputs">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+        </div>
+        <p id="verifyError" class="message" style="text-align:center;"></p>
+        <button class="btn btn-primary modal-btn" id="btnVerify">Confirmar</button>
+        <p class="modal-footer-text">¿No recibiste el código?
+            <button class="link-btn" id="btnResend">Reenviar</button></p>
+    </div>
+</div>
+<div class="modal-overlay hidden" id="roleModal">
+    <div class="modal-box modal-box-wide">
+        <div class="modal-icon">👋</div>
+        <h2 class="modal-title">¿Cómo usarás BoscasExpress?</h2>
+        <p class="modal-desc">Elige tu rol para continuar.</p>
+        <div class="role-cards">
+            <div class="role-card" data-role="worker"><span class="role-icon">🎓</span><h3>Soy trabajador</h3><p>Busco empleo o clientes.</p></div>
+            <div class="role-card" data-role="client"><span class="role-icon">🔧</span><h3>Necesito un trabajador</h3><p>Quiero contratar un servicio.</p></div>
+            <div class="role-card" data-role="company"><span class="role-icon">🏢</span><h3>Soy una empresa</h3><p>Busco personal o servicios.</p></div>
+        </div>
+        <p id="roleError" class="message" style="text-align:center;"></p>
+        <button class="btn btn-primary modal-btn" id="btnConfirmRole" disabled>Confirmar rol</button>
+    </div>
+</div>
+
+<div class="modal-overlay hidden" id="respondModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">Responder solicitud</h2>
+        <p class="modal-desc" id="respondRequestTitle"></p>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+            <button class="btn btn-secondary modal-btn" id="btnCancelRespond">Cancelar</button>
+            <button class="btn btn-danger modal-btn" id="btnRejectRequest">Rechazar</button>
+            <button class="btn btn-primary modal-btn" id="btnAcceptRequest">Aceptar</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/loader.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/constants.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
+<script src="js/auth.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/requests.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Solicitudes — BoscasExpress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+    .requests-container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    .request-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: box-shadow 0.2s;
+    }
+    .request-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .request-header {
+        display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;
+    }
+    .request-title { font-size: 1.125rem; font-weight: 600; color: #1e293b; margin: 0; }
+    .status-badge {
+        display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px;
+        font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    }
+    .status-available   { background: #dbeafe; color: #1d4ed8; }
+    .status-in_progress { background: #fef3c7; color: #b45309; }
+    .status-completed   { background: #dcfce7; color: #15803d; }
+    .request-meta {
+        display: flex; flex-wrap: wrap; gap: 1rem;
+        font-size: 0.875rem; color: #64748b; margin-bottom: 0.75rem;
+    }
+    .request-meta span { display: flex; align-items: center; gap: 0.25rem; }
+    .request-desc { color: #475569; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; }
+    .request-actions { display: flex; gap: 0.75rem; }
+    .btn-accept {
+        background: #10b981; color: #fff; border: none; padding: 0.5rem 1.25rem;
+        border-radius: 8px; font-weight: 500; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-accept:hover { background: #059669; }
+    .btn-reject {
+        background: #ef4444; color: #fff; border: none; padding: 0.5rem 1.25rem;
+        border-radius: 8px; font-weight: 500; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-reject:hover { background: #dc2626; }
+    .empty-state { text-align: center; padding: 4rem 2rem; color: #94a3b8; }
+    .empty-state span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+    .hero-section {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #fff; padding: 3rem 1rem; text-align: center;
+    }
+    .hero-section h1 { font-size: 2rem; margin: 0.5rem 0; }
+    .hero-section h1 em { color: #38bdf8; font-style: italic; }
+    .hero-section p { color: #94a3b8; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-grid">
+        <a href="index.html" class="brand-link">
+            <p class="brand">BoscasExpress</p>
+            <p class="subtitle">Empleo en Bocas del Toro</p>
+        </a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="workers.html">Directorio</a>
+            <a href="my-requests.html" style="color:#38bdf8;">Mis Solicitudes</a>
+            <a href="app.html#contacto">Contacto</a>
+        </nav>
+        <div id="navAuthArea">
+            <a class="btn-nav-login" href="app.html#login">Iniciar sesión</a>
+        </div>
+    </div>
+</header>
+
+<div class="hero-section">
+    <div class="dir-eyebrow" style="color:#38bdf8;">Panel de Trabajador</div>
+    <h1>Mis <em>Solicitudes</em></h1>
+    <p>Solicitudes de trabajo que has recibido. Acepta o rechaza según tu disponibilidad.</p>
+</div>
+
+<div class="requests-container">
+    <div id="stateLoading" style="text-align:center;padding:3rem;color:#94a3b8;">Cargando solicitudes...</div>
+    <div id="stateEmpty" class="empty-state hidden">
+        <span></span>
+        <h3>Sin solicitudes</h3>
+        <p>No has recibido solicitudes de trabajo aún.</p>
+    </div>
+    <div id="requestsList"></div>
+</div>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2026 BoscasExpress · Bocas del Toro, Panamá</p>
+    </div>
+</footer>
+
+<!-- Modales auth -->
+<div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal-box">
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">¿Eliminar tu cuenta?</h2>
+        <p class="modal-desc">Esta acción es <strong>permanente</strong>.</p>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+            <button class="btn btn-secondary modal-btn" onclick="document.getElementById('deleteModal').classList.add('hidden')">Cancelar</button>
+            <button class="btn btn-danger modal-btn" id="btnConfirmDelete">Sí, eliminar</button>
+        </div>
+    </div>
+</div>
+<div class="modal-overlay hidden" id="verifyModal">
+    <div class="modal-box">
+        <button class="modal-close" id="btnCloseVerify">×</button>
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">Verifica tu correo</h2>
+        <p class="modal-desc">Código enviado a <strong id="verifyEmailLabel"></strong></p>
+        <div class="code-inputs">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1">
+        </div>
+        <p id="verifyError" class="message" style="text-align:center;"></p>
+        <button class="btn btn-primary modal-btn" id="btnVerify">Confirmar</button>
+        <p class="modal-footer-text">¿No recibiste el código? <button class="link-btn" id="btnResend">Reenviar</button></p>
+    </div>
+</div>
+<div class="modal-overlay hidden" id="roleModal">
+    <div class="modal-box modal-box-wide">
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">¿Cómo usarás BoscasExpress?</h2>
+        <p class="modal-desc">Elige tu rol.</p>
+        <div class="role-cards">
+            <div class="role-card" data-role="worker"><span class="role-icon"></span><h3>Soy trabajador</h3></div>
+            <div class="role-card" data-role="client"><span class="role-icon"></span><h3>Necesito un trabajador</h3></div>
+            <div class="role-card" data-role="company"><span class="role-icon"></span><h3>Soy empresa</h3></div>
+        </div>
+        <button class="btn btn-primary modal-btn" id="btnConfirmRole" disabled>Confirmar</button>
+    </div>
+</div>
+
+<script src="js/loader.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/constants.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
+<script src="js/auth.js"></script>
+<script src="js/notifications.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    initAuth();
+    initNotifications();
+    loadIncomingRequests();
+});
+
+const STATUS_MAP = {
+    available:   { label: 'Disponible',  cls: 'status-available' },
+    in_progress: { label: 'En progreso', cls: 'status-in_progress' },
+    completed:   { label: 'Completada',  cls: 'status-completed' }
+};
+
+async function loadIncomingRequests() {
+    const loading = document.getElementById('stateLoading');
+    const empty = document.getElementById('stateEmpty');
+    const list = document.getElementById('requestsList');
+
+    try {
+        const res = await fetch('/api/requests/incoming', { headers: getAuthHeaders() });
+        if (!res.ok) throw new Error();
+        const requests = await res.json();
+        loading.classList.add('hidden');
+
+        if (!requests.length) { empty.classList.remove('hidden'); return; }
+
+        list.innerHTML = '';
+        requests.forEach(r => {
+            const s = STATUS_MAP[r.status] || STATUS_MAP.available;
+            const fecha = new Date(r.created_at).toLocaleDateString('es-PA', {
+                day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'
+            });
+            const canAct = r.status === 'available';
+
+            const card = document.createElement('div');
+            card.className = 'request-card';
+            card.innerHTML = `
+                <div class="request-header">
+                    <h3 class="request-title">${r.title}</h3>
+                    <span class="status-badge ${s.cls}">${s.label}</span>
+                </div>
+                <div class="request-meta">
+                    <span>${r.client_name}</span>
+                    <span>${r.work_type}</span>
+                    <span>${r.location}</span>
+                    <span>${fecha}</span>
+                </div>
+                <p class="request-desc">${r.description}</p>
+                ${canAct ? `<div class="request-actions">
+                    <button class="btn-accept" onclick="actOnRequest(${r.id},'accept')">Aceptar</button>
+                    <button class="btn-reject" onclick="actOnRequest(${r.id},'reject')">Rechazar</button>
+                </div>` : ''}
+            `;
+            list.appendChild(card);
+        });
+    } catch {
+        loading.classList.add('hidden');
+        empty.classList.remove('hidden');
+        empty.querySelector('h3').textContent = 'Error';
+        empty.querySelector('p').textContent = 'Inicia sesión para ver tus solicitudes.';
+    }
+}
+
+async function actOnRequest(id, action) {
+    try {
+        const res = await fetch(`/api/requests/${id}/${action}`, {
+            method: 'PUT', headers: getAuthHeaders()
+        });
+        const data = await res.json();
+        showToast(data.message || (action === 'accept' ? 'Aceptada' : 'Rechazada'), res.ok ? 'success' : 'error');
+        if (res.ok) loadIncomingRequests();
+    } catch { showToast('Error de conexión', 'error'); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin — BoscasExpress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-grid">
+        <a href="app.html" class="brand-link">
+            <p class="brand">BoscasExpress</p>
+            <p class="subtitle">Panel de administracion</p>
+        </a>
+        <nav id="adminNav">
+            <a href="#verificaciones" class="admin-nav-link">Verificaciones</a>
+            <a href="#usuarios" class="admin-nav-link">Usuarios</a>
+            <a href="#estadisticas" class="admin-nav-link">Estadisticas</a>
+        </nav>
+        <div id="navAuthArea">
+            <a class="btn-nav-login" href="app.html#login">Iniciar sesion</a>
+        </div>
+    </div>
+</header>
+
+<main class="admin-main">
+    <div class="container">
+
+        <!-- Estado: sin acceso -->
+        <div class="empty-state hidden" id="stateNoAccess">
+            <span class="empty-icon"></span>
+            <h2>Acceso denegado</h2>
+            <p>No tienes permisos de administrador para acceder a esta pagina.</p>
+            <a href="app.html" class="btn btn-primary">Volver al inicio</a>
+        </div>
+
+        <!-- Estado: cargando -->
+        <div id="adminLoading">
+            <p class="message">Cargando panel de administracion...</p>
+        </div>
+
+        <!-- Contenido admin -->
+        <div id="adminContent" class="hidden">
+
+            <!-- SECCION: Verificaciones -->
+            <div class="admin-section" id="section-verificaciones">
+                <div class="admin-section-header">
+                    <h2>Solicitudes de verificacion</h2>
+                    <div class="admin-filters">
+                        <select id="verifFilter" onchange="loadVerificationRequests()">
+                            <option value="pending">Pendientes</option>
+                            <option value="approved">Aprobadas</option>
+                            <option value="rejected">Rechazadas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Nivel actual</th>
+                                <th>Accion</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verifTableBody">
+                            <tr><td colspan="5" class="message">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal: detalle de verificacion -->
+            <div class="modal-overlay hidden" id="verifDetailModal">
+                <div class="modal-box modal-box-wide">
+                    <button class="modal-close" onclick="closeVerifDetail()"></button>
+                    <h2 class="modal-title" id="verifDetailName">Detalle</h2>
+                    <div id="verifDetailContent"></div>
+                    <div class="verif-detail-actions" id="verifDetailActions">
+                        <div class="form-group">
+                            <label class="label" for="verifAdminNotes">Notas / Motivo de rechazo</label>
+                            <textarea id="verifAdminNotes" rows="2" placeholder="Opcional para aprobar, requerido para rechazar"></textarea>
+                        </div>
+                        <div class="admin-action-btns">
+                            <button class="btn btn-danger" onclick="rejectVerification()">Rechazar</button>
+                            <button class="btn btn-primary" onclick="approveVerification()">Aprobar</button>
+                        </div>
+                        <p id="verifDetailMsg" class="message"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCION: Usuarios -->
+            <div class="admin-section hidden" id="section-usuarios">
+                <div class="admin-section-header">
+                    <h2>Gestion de usuarios</h2>
+                    <div class="admin-filters">
+                        <input type="text" id="userSearch" placeholder="Buscar por nombre o email..."
+                               onkeyup="loadUsers()" style="padding:0.5rem;border:1px solid #d1d5db;border-radius:6px;width:250px;">
+                        <select id="userRoleFilter" onchange="loadUsers()">
+                            <option value="">Todos los roles</option>
+                            <option value="worker">Trabajadores</option>
+                            <option value="client">Solicitantes</option>
+                            <option value="company">Empresas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Verificado</th>
+                                <th>Admin</th>
+                                <th>Accion</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <tr><td colspan="8" class="message">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECCION: Estadisticas -->
+            <div class="admin-section hidden" id="section-estadisticas">
+                <div class="admin-section-header">
+                    <h2>Estadisticas de la plataforma</h2>
+                </div>
+                <div class="admin-stats-grid" id="adminStats">
+                    <p class="message">Cargando...</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>(c) 2026 BoscasExpress · Bocas del Toro, Panama</p>
+    </div>
+</footer>
+
+<!-- Toast -->
+<div id="toastNotif" class="toast hidden"></div>
+
+<script src="js/loader.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/constants.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
+<script src="js/auth.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

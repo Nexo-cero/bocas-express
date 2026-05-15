@@ -1,0 +1,595 @@
+/* ============================================================
+   landing.css — Estilos exclusivos de la página de inicio
+   Importa estilo.css primero; aquí solo viven estilos del landing.
+   ============================================================ */
+
+/* ---------- Fuentes de la landing ---------- */
+.landing-body {
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(19, 255, 102, 0.08), transparent 18%),
+        radial-gradient(circle at 80% 15%, rgba(19, 255, 102, 0.06), transparent 14%),
+        radial-gradient(circle at 75% 80%, rgba(19, 255, 102, 0.08), transparent 16%),
+        #020403;
+    color: #e8f0fe;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ---------- Fondo animado ---------- */
+.landing-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at center, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.88) 62%, rgba(0, 0, 0, 0.96));
+}
+
+.landing-bg::before,
+.landing-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    opacity: 0.95;
+}
+
+.landing-bg::before {
+    background-image:
+        radial-gradient(circle, rgba(57, 255, 108, 0.96) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(57, 255, 108, 0.78) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(57, 255, 108, 0.55) 0 5px, transparent 16px);
+    background-size: 220px 220px, 170px 170px, 320px 320px;
+    background-position: 12px 24px, 90px 120px, 40px 70px;
+    filter: blur(0.2px) drop-shadow(0 0 6px rgba(57, 255, 108, 0.35));
+    will-change: transform, opacity, background-position;
+    animation:
+        particleTravel 14s linear infinite,
+        particlePulse 4.8s ease-in-out infinite alternate;
+}
+
+.landing-bg::after {
+    background-image:
+        radial-gradient(circle, rgba(57, 255, 108, 0.38) 0 10px, transparent 30px),
+        radial-gradient(circle, rgba(57, 255, 108, 0.25) 0 6px, transparent 22px);
+    background-size: 310px 310px, 240px 240px;
+    background-position: 30px 50px, 160px 100px;
+    filter: blur(10px);
+    will-change: transform, opacity, background-position;
+    animation:
+        glowDrift 18s ease-in-out infinite alternate,
+        flickerGlow 5.5s ease-in-out infinite alternate;
+}
+
+.bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(34px);
+    opacity: 0.42;
+    will-change: transform, opacity;
+    animation:
+        blobFloat 12s ease-in-out infinite alternate,
+        blobBlink 3.8s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(57, 255, 108, 0.9), transparent 68%);
+    top: 10%;
+    left: 12%;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(57, 255, 108, 0.82), transparent 68%);
+    bottom: 12%;
+    right: 10%;
+    animation-delay: 3s;
+}
+
+.blob-3 {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(57, 255, 108, 0.75), transparent 68%);
+    top: 26%;
+    right: 14%;
+    animation-delay: 6s;
+}
+
+/* Cuadrícula decorativa de fondo */
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, transparent 0 58%, rgba(0, 0, 0, 0.38) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.28));
+}
+
+@keyframes blobFloat {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(24px, -18px) scale(1.12); }
+}
+
+@keyframes particleTravel {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        background-position: 12px 24px, 90px 120px, 40px 70px;
+    }
+    50% {
+        transform: translate3d(-18px, 14px, 0) scale(1.018);
+        background-position: -26px 42px, 118px 92px, 12px 102px;
+    }
+    100% {
+        transform: translate3d(-42px, 28px, 0) scale(1.035);
+        background-position: -58px 64px, 146px 72px, -26px 134px;
+    }
+}
+
+@keyframes particlePulse {
+    0% {
+        opacity: 0.68;
+        filter: blur(0.2px) drop-shadow(0 0 4px rgba(57, 255, 108, 0.22));
+    }
+    50% {
+        opacity: 0.95;
+        filter: blur(0.2px) drop-shadow(0 0 9px rgba(57, 255, 108, 0.44));
+    }
+    100% {
+        opacity: 0.78;
+        filter: blur(0.2px) drop-shadow(0 0 6px rgba(57, 255, 108, 0.28));
+    }
+}
+
+@keyframes glowDrift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        background-position: 30px 50px, 160px 100px;
+    }
+    50% {
+        transform: translate3d(16px, -12px, 0) scale(1.03);
+        background-position: 44px 28px, 132px 118px;
+    }
+    100% {
+        transform: translate3d(-10px, 16px, 0) scale(1.06);
+        background-position: 18px 78px, 180px 78px;
+    }
+}
+
+@keyframes flickerGlow {
+    0% { opacity: 0.34; }
+    35% { opacity: 0.62; }
+    55% { opacity: 0.44; }
+    100% { opacity: 0.76; }
+}
+
+@keyframes blobBlink {
+    0% { opacity: 0.28; }
+    50% { opacity: 0.5; }
+    100% { opacity: 0.36; }
+}
+
+/* ---------- Layout general ---------- */
+.landing-header,
+.landing-main,
+.landing-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.landing-container {
+    width: min(1100px, calc(100% - 2.5rem));
+    margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.landing-header {
+    padding: 1.4rem 0;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.landing-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #38bdf8;
+}
+
+.landing-header .landing-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.landing-link-login {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.landing-link-login:hover {
+    color: #38bdf8;
+}
+
+/* ---------- Hero ---------- */
+.landing-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-height: calc(100vh - 80px);
+    padding: 5rem 0 4rem;
+}
+
+.landing-main .landing-container {
+    display: contents;
+}
+
+.badge-wrap,
+.landing-title,
+.landing-subtitle,
+.landing-actions,
+.float-cards,
+.landing-stats {
+    width: min(1100px, calc(100% - 2.5rem));
+}
+
+/* Badge parpadeante */
+.badge-wrap {
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.1s;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #7dd3fc;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38bdf8;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6); }
+    50%       { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0); }
+}
+
+/* Titular principal */
+.landing-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: min(1180px, calc(100% - 4rem));
+    min-height: auto;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.2s;
+}
+
+.landing-title::before {
+    content: "¿Recién graduado buscando\A tu primer empleo?";
+    display: inline-block;
+    white-space: pre;
+    font-size: clamp(2.2rem, 3.4vw, 3.9rem);
+    line-height: 1.1;
+    color: #f7f7ea;
+    -webkit-text-fill-color: #f7f7ea;
+    text-shadow: 0 0 18px rgba(112, 255, 184, 0.14);
+}
+
+.landing-title br,
+.landing-title .title-accent {
+    display: none;
+}
+
+.title-accent {
+    background: none;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Subtítulo */
+.landing-subtitle {
+    font-size: 1.15rem;
+    color: #94a3b8;
+    line-height: 1.75;
+    max-width: 980px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.35s;
+}
+
+.landing-subtitle strong {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+/* ---------- Botones ---------- */
+.landing-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.5s;
+}
+
+/* Botón principal: grande, con brillo */
+.btn-launch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 170px;
+    min-height: 60px;
+    padding: 0.95rem 1.8rem;
+    background: rgba(255,255,255,0.02);
+    color: #f8fafc;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.72);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+.btn-launch:hover {
+    border-color: rgba(255,255,255,0.95);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-launch:active,
+.btn-launch:focus-visible {
+    background: #ffffff;
+    color: #111111;
+    border-color: #ffffff;
+    transform: translateY(0);
+    outline: none;
+}
+
+.btn-launch-arrow {
+    display: none;
+}
+
+/* Botón secundario: contorno */
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 170px;
+    min-height: 60px;
+    padding: 0.95rem 1.8rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.72);
+    border-radius: 6px;
+    color: #f8fafc;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-ghost:hover {
+    border-color: rgba(255,255,255,0.95);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-ghost:active,
+.btn-ghost:focus-visible {
+    background: #ffffff;
+    color: #111111;
+    border-color: #ffffff;
+    transform: translateY(0);
+    outline: none;
+}
+
+/* ---------- Estadísticas rápidas ---------- */
+.landing-stats {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    order: 2;
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.65s;
+}
+
+.lstat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.lstat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #f0f6ff;
+    letter-spacing: -0.02em;
+}
+
+.lstat-label {
+    font-size: 0.82rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.lstat-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.1);
+}
+
+/* ---------- Tarjetas flotantes (decoración lateral) ---------- */
+.float-cards {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1.25rem;
+    flex-wrap: nowrap;
+    order: 1;
+    margin: 0 auto 3rem;
+    overflow: visible;
+    padding-top: 1rem;
+    padding-bottom: 0.35rem;
+    position: relative;
+}
+
+.float-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.2rem;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    min-width: 240px;
+    max-width: 320px;
+    animation: cardFloat 6s ease-in-out infinite alternate;
+}
+
+.fc-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.float-card p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.fc-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+}
+
+.fc-role {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Posición y delay de cada tarjeta */
+.fc-1 { animation-delay: 0s; }
+.fc-2 { animation-delay: 2s; }
+.fc-3 { animation-delay: 4s; }
+
+@keyframes cardFloat {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-14px); }
+}
+
+/* Badges de estado en las tarjetas */
+.fc-badge {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.fc-badge.green  { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.fc-badge.blue   { background: rgba(56, 189, 248, 0.15);  color: #38bdf8; }
+.fc-badge.yellow { background: rgba(245, 158, 11, 0.15);  color: #f59e0b; }
+
+/* ---------- Footer ---------- */
+.landing-footer {
+    padding: 1.5rem 0;
+    text-align: center;
+    color: #334155;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ---------- Animación de entrada ---------- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .landing-main {
+        padding: 4rem 0 3rem;
+        min-height: unset;
+    }
+
+    .float-cards {
+        display: none; /* Ocultar tarjetas en móvil para no saturar */
+    }
+
+    .landing-main .float-cards {
+        display: flex;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: visible;
+        padding-top: 1rem;
+    }
+
+    .landing-title::before {
+        white-space: pre-line;
+        font-size: 2.35rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .landing-title::before {
+        font-size: 1.65rem;
+    }
+
+    .landing-stats {
+        flex-wrap: wrap;
+        gap: 1.2rem;
+    }
+
+    .lstat-divider {
+        display: none;
+    }
+}

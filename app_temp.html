@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoscasExpress – Panel de empleo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     ENCABEZADO
+     ═══════════════════════════════════════ -->
+<header class="site-header">
+    <div class="container header-grid">
+        <a href="index.html" class="brand-link">
+            <p class="brand">BoscasExpress</p>
+            <p class="subtitle">Empleo en Bocas del Toro</p>
+        </a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="workers.html">Directorio</a>
+            <a href="profile.html">Mi Perfil</a>
+            <a href="my-requests.html">Mis Solicitudes</a>
+            <a href="#publicaciones">Ofertas</a>
+        </nav>
+        <!-- Área dinámica: botón login o menú de perfil -->
+        <div id="navAuthArea">
+            <a class="btn-nav-login" href="#login">Iniciar sesión</a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- ═══════════════════════════════════════
+         HERO EDITORIAL
+         ═══════════════════════════════════════ -->
+    <section class="app-hero">
+        <div class="app-hero-bg" aria-hidden="true">
+            <div class="app-hero-line app-hero-line-1"></div>
+            <div class="app-hero-line app-hero-line-2"></div>
+        </div>
+        <div class="container app-hero-inner">
+            <div class="app-hero-left">
+                <div class="app-hero-eyebrow">
+                    <span class="app-hero-dot"></span>
+                    Empleo en Bocas del Toro · 2026
+                </div>
+                <h1 class="app-hero-title">
+                    Tu próxima<br>
+                    <em>oportunidad</em><br>
+                    está aquí
+                </h1>
+                <p class="app-hero-sub">
+                    Conectamos empleadores locales con talento joven. 
+                    Publica tu perfil, explora vacantes y da el primer paso.
+                </p>
+                <div class="app-hero-actions">
+                    <a class="btn btn-primary" href="#login">Iniciar sesión</a>
+                    <a class="btn-ghost-dark" href="workers.html">Ver directorio →</a>
+                </div>
+            </div>
+            <div class="app-hero-card">
+                <p class="app-card-label">¿Cómo empezar?</p>
+                <div class="app-card-steps">
+                    <div class="app-card-step">
+                        <span class="step-num">01</span>
+                        <p>Crea tu cuenta con correo y contraseña</p>
+                    </div>
+                    <div class="app-card-step">
+                        <span class="step-num">02</span>
+                        <p>Verifica tu correo con un código de 6 dígitos</p>
+                    </div>
+                    <div class="app-card-step">
+                        <span class="step-num">03</span>
+                        <p>Elige tu rol: trabajador, solicitante o empresa</p>
+                    </div>
+                    <div class="app-card-step">
+                        <span class="step-num">04</span>
+                        <p>Publica o responde ofertas laborales</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         INFORMACIÓN
+         ═══════════════════════════════════════ -->
+    <section id="info" class="section container">
+        <div class="section-heading">
+            <span>Información</span>
+            <h2>El desempleo en Bocas del Toro con cifras y contexto</h2>
+        </div>
+        <div class="about-centered">
+            <div class="about-text">
+                <p>El desempleo es una preocupación creciente que afecta a personas y familias en Bocas del Toro. Esta plataforma conecta a recién graduados, personas que buscan trabajadores y empresas en toda la provincia.</p>
+                <p>Registra tu perfil, comparte tus habilidades y encuentra oportunidades reales en tu zona.</p>
+            </div>
+            <div class="about-cards about-cards-centered">
+                <article>
+                    <h3>Tasa nacional</h3>
+                    <p>7.8% en promedio en el último trimestre.</p>
+                </article>
+                <article>
+                    <h3>Sector servicios</h3>
+                    <p>Representa el 35% del desempleo registrado.</p>
+                </article>
+                <article>
+                    <h3>Empleos remotos</h3>
+                    <p>El crecimiento de empleos en línea puede ser una oportunidad clave.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         LOGIN Y REGISTRO
+         ═══════════════════════════════════════ -->
+    <section id="login" class="section section-alt container">
+        <div class="section-heading">
+            <span>Acceso</span>
+            <h2>Inicia sesión o crea tu cuenta</h2>
+        </div>
+        <div class="login-grid">
+
+            <!-- Formulario Login -->
+            <div class="login-card">
+                <h3 class="form-title">Iniciar sesión</h3>
+                <form id="loginForm">
+                    <label class="label" for="loginEmail">Correo electrónico</label>
+                    <input id="loginEmail" name="email" type="email" placeholder="tucorreo@gmail.com" required>
+
+                    <label class="label" for="loginPassword">Contraseña</label>
+                    <input id="loginPassword" name="password" type="password" placeholder="••••••" required>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar</button>
+                    <p id="loginMessage" class="message"></p>
+                </form>
+
+                <div class="login-divider">
+                    <span>o continúa con</span>
+                </div>
+
+                <a href="/auth/google" class="btn-google">
+                    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.72 5.47 3.29 13.29l7.73 6C12.68 13.46 17.88 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.73-6C1.11 16.88 0 20.33 0 24s1.11 7.12 2.81 10.59l7.72-6z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.12 0-11.32-4.13-13.18-9.68l-7.73 6C6.72 42.53 14.62 48 24 48z"/></svg>
+                    Google
+                </a>
+            </div>
+
+            <!-- Formulario Registro -->
+            <div class="login-card">
+                <h3 class="form-title">Crear cuenta nueva</h3>
+                <form id="registerForm">
+                    <label class="label" for="regName">Nombre completo</label>
+                    <input id="regName" name="name" type="text" placeholder="Tu nombre" required>
+
+                    <label class="label" for="regEmail">Correo electrónico</label>
+                    <input id="regEmail" name="email" type="email" placeholder="tucorreo@gmail.com" required>
+
+                    <label class="label" for="regPassword">Contraseña</label>
+                    <input id="regPassword" name="password" type="password" placeholder="Mínimo 6 caracteres" required>
+
+                    <button type="submit" class="btn btn-secondary" style="width:100%;">Crear cuenta</button>
+                    <p id="registerMessage" class="message"></p>
+                </form>
+
+                <div class="login-divider">
+                    <span>o regístrate con</span>
+                </div>
+
+                <a href="/auth/google" class="btn-google">
+                    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.72 5.47 3.29 13.29l7.73 6C12.68 13.46 17.88 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.73-6C1.11 16.88 0 20.33 0 24s1.11 7.12 2.81 10.59l7.72-6z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.12 0-11.32-4.13-13.18-9.68l-7.73 6C6.72 42.53 14.62 48 24 48z"/></svg>
+                    Google
+                </a>
+            </div>
+
+        </div>
+    </section>

@@ -1,0 +1,380 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoscasExpress – Panel de empleo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     ENCABEZADO
+     ═══════════════════════════════════════ -->
+<header class="site-header">
+    <div class="container header-grid">
+        <a href="index.html" class="brand-link">
+            <p class="brand">BoscasExpress</p>
+            <p class="subtitle">Empleo en Bocas del Toro</p>
+        </a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="workers.html">Directorio</a>
+            <a href="profile.html">Mi Perfil</a>
+            <a href="my-requests.html">Mis Solicitudes</a>
+            <a href="#publicaciones">Ofertas</a>
+        </nav>
+        <!-- Área dinámica: botón login o menú de perfil -->
+        <div id="navAuthArea">
+            <a class="btn-nav-login" href="#login">Iniciar sesión</a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- ═══════════════════════════════════════
+         HERO EDITORIAL
+         ═══════════════════════════════════════ -->
+    <section class="app-hero">
+        <div class="app-hero-bg" aria-hidden="true">
+            <div class="app-hero-line app-hero-line-1"></div>
+            <div class="app-hero-line app-hero-line-2"></div>
+        </div>
+        <div class="container app-hero-inner">
+            <div class="app-hero-left">
+                <div class="app-hero-eyebrow">
+                    <span class="app-hero-dot"></span>
+                    Empleo en Bocas del Toro · 2026
+                </div>
+                <h1 class="app-hero-title">
+                    Tu próxima<br>
+                    <em>oportunidad</em><br>
+                    está aquí
+                </h1>
+                <p class="app-hero-sub">
+                    Conectamos empleadores locales con talento joven. 
+                    Publica tu perfil, explora vacantes y da el primer paso.
+                </p>
+                <div class="app-hero-actions">
+                    <a class="btn btn-primary" href="#login">Iniciar sesión</a>
+                    <a class="btn-ghost-dark" href="workers.html">Ver directorio →</a>
+                </div>
+            </div>
+            <div class="app-hero-card">
+                <p class="app-card-label">¿Cómo empezar?</p>
+                <div class="app-card-steps">
+                    <div class="app-card-step">
+                        <span class="step-num">01</span>
+                        <p>Crea tu cuenta con correo y contraseña</p>
+                    </div>
+                    <div class="app-card-step">
+                        <span class="step-num">02</span>
+                        <p>Verifica tu correo con un código de 6 dígitos</p>
+                    </div>
+                    <div class="app-card-step">
+                        <span class="step-num">03</span>
+                        <p>Elige tu rol: trabajador, solicitante o empresa</p>
+                    </div>
+                    <div class="app-card-step">
+                        <span class="step-num">04</span>
+                        <p>Publica o responde ofertas laborales</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         INFORMACIÓN
+         ═══════════════════════════════════════ -->
+    <section id="info" class="section container">
+        <div class="section-heading">
+            <span>Información</span>
+            <h2>El desempleo en Bocas del Toro con cifras y contexto</h2>
+        </div>
+        <div class="about-centered">
+            <div class="about-text">
+                <p>El desempleo es una preocupación creciente que afecta a personas y familias en Bocas del Toro. Esta plataforma conecta a recién graduados, personas que buscan trabajadores y empresas en toda la provincia.</p>
+                <p>Registra tu perfil, comparte tus habilidades y encuentra oportunidades reales en tu zona.</p>
+            </div>
+            <div class="about-cards about-cards-centered">
+                <article>
+                    <h3>Tasa nacional</h3>
+                    <p>7.8% en promedio en el último trimestre.</p>
+                </article>
+                <article>
+                    <h3>Sector servicios</h3>
+                    <p>Representa el 35% del desempleo registrado.</p>
+                </article>
+                <article>
+                    <h3>Empleos remotos</h3>
+                    <p>El crecimiento de empleos en línea puede ser una oportunidad clave.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         LOGIN Y REGISTRO
+         ═══════════════════════════════════════ -->
+    <section id="login" class="section section-alt container">
+        <div class="section-heading">
+            <span>Acceso</span>
+            <h2>Inicia sesión o crea tu cuenta</h2>
+        </div>
+        <div class="login-grid">
+
+            <!-- Formulario Login -->
+            <div class="login-card">
+                <h3 class="form-title">Iniciar sesión</h3>
+                <form id="loginForm">
+                    <label class="label" for="loginEmail">Correo electrónico</label>
+                    <input id="loginEmail" name="email" type="email" placeholder="tucorreo@gmail.com" required>
+
+                    <label class="label" for="loginPassword">Contraseña</label>
+                    <input id="loginPassword" name="password" type="password" placeholder="••••••" required>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar</button>
+                    <p id="loginMessage" class="message"></p>
+                </form>
+
+                <div class="login-divider">
+                    <span>o continúa con</span>
+                </div>
+
+                <a href="/auth/google" class="btn-google">
+                    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.72 5.47 3.29 13.29l7.73 6C12.68 13.46 17.88 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.73-6C1.11 16.88 0 20.33 0 24s1.11 7.12 2.81 10.59l7.72-6z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.12 0-11.32-4.13-13.18-9.68l-7.73 6C6.72 42.53 14.62 48 24 48z"/></svg>
+                    Google
+                </a>
+            </div>
+
+            <!-- Formulario Registro -->
+            <div class="login-card">
+                <h3 class="form-title">Crear cuenta nueva</h3>
+                <form id="registerForm">
+                    <label class="label" for="regName">Nombre completo</label>
+                    <input id="regName" name="name" type="text" placeholder="Tu nombre" required>
+
+                    <label class="label" for="regEmail">Correo electrónico</label>
+                    <input id="regEmail" name="email" type="email" placeholder="tucorreo@gmail.com" required>
+
+                    <label class="label" for="regPassword">Contraseña</label>
+                    <input id="regPassword" name="password" type="password" placeholder="Mínimo 6 caracteres" required>
+
+                    <button type="submit" class="btn btn-secondary" style="width:100%;">Crear cuenta</button>
+                    <p id="registerMessage" class="message"></p>
+                </form>
+
+                <div class="login-divider">
+                    <span>o regístrate con</span>
+                </div>
+
+                <a href="/auth/google" class="btn-google">
+                    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.72 5.47 3.29 13.29l7.73 6C12.68 13.46 17.88 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.73-6C1.11 16.88 0 20.33 0 24s1.11 7.12 2.81 10.59l7.72-6z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.12 0-11.32-4.13-13.18-9.68l-7.73 6C6.72 42.53 14.62 48 24 48z"/></svg>
+                    Google
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         PUBLICACIONES — 3 SECCIONES
+         ═══════════════════════════════════════ -->
+    <section id="publicaciones" class="section section-alt container">
+        <!-- 1. Solicitudes de trabajo -->
+        <div class="feed-subsection">
+            <div class="feed-header">
+                <span class="feed-badge badge-blue"></span>
+                <h2>Solicitudes de trabajo</h2>
+            </div>
+            <div class="feed-preview-grid" id="clientRequestsGrid">
+                <p class="message">Cargando solicitudes...</p>
+            </div>
+            <div class="feed-footer">
+                <a href="requests.html" class="btn btn-see-more">Ver todas las solicitudes →</a>
+            </div>
+        </div>
+
+        <!-- 2. Trabajadores disponibles -->
+        <div class="feed-subsection">
+            <div class="feed-header">
+                <span class="feed-badge badge-green"></span>
+                <h2>Trabajadores disponibles</h2>
+            </div>
+            <div class="feed-preview-grid" id="availableWorkersGrid">
+                <p class="message">Cargando trabajadores...</p>
+            </div>
+            <div class="feed-footer">
+                <a href="workers.html?status=available" class="btn btn-see-more">Ver todos los trabajadores →</a>
+            </div>
+        </div>
+
+        <!-- 3. Solicitudes de empresas -->
+        <div class="feed-subsection">
+            <div class="feed-header">
+                <span class="feed-badge badge-purple"></span>
+                <h2>Solicitudes de empresas</h2>
+            </div>
+            <div class="feed-preview-grid" id="companyRequestsGrid">
+                <p class="message">Cargando ofertas...</p>
+            </div>
+            <div class="feed-footer">
+                <a href="company-jobs.html" class="btn btn-see-more">Ver ofertas de empresas →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         CONTACTO
+         ═══════════════════════════════════════ -->
+    <section id="contacto" class="section section-alt">
+        <div class="container contact-grid">
+            <div>
+                <span class="eyebrow">Contacto</span>
+                <h2>¿Tienes alguna consulta?</h2>
+                <p>Escríbenos y con gusto te ayudamos.</p>
+            </div>
+            <div class="contact-card">
+                <p>Correo</p>
+                <a href="mailto:info@boscasexpress.com">info@boscasexpress.com</a>
+                <p>Teléfono</p>
+                <a href="tel:+50760000001">+507 6000-0001</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2026 BoscasExpress · Bocas del Toro, Panamá</p>
+    </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: VERIFICACIÓN DE CORREO
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="verifyModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <button class="modal-close" id="btnCloseVerify" aria-label="Cerrar"></button>
+
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">Verifica tu correo</h2>
+        <p class="modal-desc">
+            Enviamos un código de 6 dígitos a<br>
+            <strong id="verifyEmailLabel"></strong>
+        </p>
+
+        <div class="code-inputs">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+            <input class="code-input" type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+        </div>
+
+        <p id="verifyError" class="message" style="text-align:center;min-height:1.2em;"></p>
+
+        <button class="btn btn-primary modal-btn" id="btnVerify">Confirmar</button>
+
+        <p class="modal-footer-text">
+            ¿No recibiste el código?
+            <button class="link-btn" id="btnResend">Reenviar</button>
+        </p>
+        <p class="modal-footer-text" style="color:#94a3b8;font-size:0.8rem;">
+            Válido por 15 minutos · Revisa también la carpeta de spam
+        </p>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: SELECCIÓN DE ROL
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="roleModal" role="dialog" aria-modal="true">
+    <div class="modal-box modal-box-wide">
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">¿Cómo usarás BoscasExpress?</h2>
+        <p class="modal-desc">Elige tu rol — siempre podrás cambiarlo desde tu perfil.</p>
+
+        <div class="role-cards">
+
+            <div class="role-card" data-role="worker" tabindex="0">
+                <span class="role-icon"></span>
+                <h3>Soy trabajador</h3>
+                <p>Recién graduado o profesional buscando empleo o clientes.</p>
+                <ul>
+                    <li>Crea tu CV y perfil profesional</li>
+                    <li>Recibe solicitudes de trabajo</li>
+                    <li>Controla tu disponibilidad</li>
+                </ul>
+            </div>
+
+            <div class="role-card" data-role="client" tabindex="0">
+                <span class="role-icon"></span>
+                <h3>Necesito un trabajador</h3>
+                <p>Persona que busca contratar un servicio o profesional.</p>
+                <ul>
+                    <li>Publica lo que necesitas</li>
+                    <li>Contacta trabajadores verificados</li>
+                    <li>Deja reseñas y calificaciones</li>
+                </ul>
+            </div>
+
+            <div class="role-card" data-role="company" tabindex="0">
+                <span class="role-icon"></span>
+                <h3>Soy una empresa</h3>
+                <p>Empresa que busca contratar personal o servicios.</p>
+                <ul>
+                    <li>Publica vacantes y servicios</li>
+                    <li>Encuentra talento local</li>
+                    <li>Gestiona múltiples solicitudes</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <p id="roleError" class="message" style="text-align:center;min-height:1.2em;"></p>
+        <button class="btn btn-primary modal-btn" id="btnConfirmRole" disabled>Confirmar rol</button>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: CONFIRMAR ELIMINAR CUENTA
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="deleteModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <div class="modal-icon"></div>
+        <h2 class="modal-title">¿Eliminar tu cuenta?</h2>
+        <p class="modal-desc">Esta acción es <strong>permanente</strong>. Se borrarán tu perfil, publicaciones y datos. No se puede deshacer.</p>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+            <button class="btn btn-secondary modal-btn" id="btnCancelDelete">Cancelar</button>
+            <button class="btn btn-danger modal-btn" id="btnConfirmDelete">Sí, eliminar</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+     ═══════════════════════════════════════ -->
+<script src="js/loader.js"></script>
+<script src="js/nav.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/listings.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
+
